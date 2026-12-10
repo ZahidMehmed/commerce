@@ -4,13 +4,12 @@ import dns from "dns";
 
 dotenv.config();
 
-// Sirf local computer (development) par Google DNS lagayein, Vercel par nahi
+// Sirf local computer par Google DNS lagayein, Vercel par nahi
 if (process.env.NODE_ENV !== "production") {
   dns.setServers(["8.8.8.8", "8.8.4.4"]);
 }
 
 mongoose.set("strictQuery", false);
-const dbUrl = process.env.MONGO_URI;
 
 let cached = global.mongoose;
 if (!cached) {
@@ -18,9 +17,12 @@ if (!cached) {
 }
 
 async function connectDB() {
+  const dbUrl = process.env.MONGO_URI || process.env.DATABASE_URL;
+
   if (!dbUrl) {
-    throw new Error("DATABASE_URL environment variable missing hai!");
+    throw new Error("MONGO_URI environment variable missing hai!");
   }
+
   if (cached.conn) {
     return cached.conn;
   }
