@@ -1,8 +1,10 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 import express from "express";
 import cors from "cors";
 import session from "express-session";
 import MongoStore from "connect-mongo";
-import dotenv from "dotenv";
 
 import connectDB from "./db/dbConnoect.js";
 
@@ -12,13 +14,14 @@ import productRoutes from "./routes/products.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import signUpRoutes from "./routes/SignUpRoutes.js";
 
-dotenv.config();
-
 const app = express();
 const isProduction = process.env.NODE_ENV === "production";
 const dbUrl = process.env.MONGO_URI || process.env.DATABASE_URL;
 
-// CORS Configuration (Vercel + Localhost dono ke liye)
+// Favicon request ko bina DB/Session load kiye handle karein
+app.get("/favicon.ico", (req, res) => res.status(204).end());
+
+// CORS Configuration (Apne asli frontend URLs yahan rakhein)
 app.use(
   cors({
     origin: [
@@ -55,7 +58,7 @@ app.use(
     cookie: {
       maxAge: 1000 * 60 * 60,
       httpOnly: true,
-      secure: isProduction, // Vercel par true, local par false
+      secure: isProduction,
       sameSite: isProduction ? "none" : "lax",
     },
   }),
@@ -142,7 +145,6 @@ app.get("/", (req, res) => {
   res.send("Ecommerce Backend is running");
 });
 
-// Local Server Start
 // Local Server Start
 const PORT = process.env.PORT || 5000;
 if (!isProduction) {
