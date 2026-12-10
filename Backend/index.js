@@ -17,13 +17,10 @@ const app = express();
 const isProduction = process.env.NODE_ENV === "production";
 const dbUrl = process.env.MONGO_URI || process.env.DATABASE_URL;
 
+// 1. CORS Setup (Bilkul aap ke purane project jaisa clean)
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "http://localhost:3000",
-      "https://vercel.app",
-    ],
+    origin: ["http://localhost:5173", "http://localhost:3000"],
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
@@ -34,11 +31,14 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use("/uploads", express.static("uploads"));
 
+// 2. Favicon aur Home Route (DB middleware se pehle taake 500 error na aaye)
+app.get(["/favicon.ico", "/favicon.png"], (req, res) => res.status(204).end());
+
 app.get("/", (req, res) => {
   res.send("Ecommerce Backend is running successfully!");
 });
 
-// Database Connection Middleware
+// 3. Database Connection Middleware
 app.use(async (req, res, next) => {
   try {
     await connectDB();
@@ -52,7 +52,7 @@ app.use(async (req, res, next) => {
   }
 });
 
-// Session Configuration
+// 4. Safe Session Configuration (Crash-proof)
 if (isProduction) {
   app.set("trust proxy", 1);
 }
@@ -80,7 +80,7 @@ if (dbUrl) {
 
 app.use(session(sessionOptions));
 
-// Cart Routes
+// 5. Cart Routes
 app.post("/add-to-cart", (req, res) => {
   const { product, quantity } = req.body;
   if (!product || !product._id) {
@@ -119,14 +119,14 @@ app.get("/get-cart", (req, res) => {
   res.json(req.session.cart || []);
 });
 
-// API Routes
+// 6. API Routes
 app.use("/categories", categoryRoutes);
 app.use("/products", productRoutes);
 app.use("/orders", orderRoutes);
 app.use("/dashboard", dashboardRoutes);
 app.use("/signUp", signUpRoutes);
 
-// Local Server Start
+// 7. Local Server Start
 if (!isProduction) {
   const PORT = process.env.PORT || 5000;
   connectDB()
