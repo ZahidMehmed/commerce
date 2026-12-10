@@ -1,5 +1,5 @@
 import SignUp from "../models/SignUp.js";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
 export const createSignUp = async (req, res) => {
