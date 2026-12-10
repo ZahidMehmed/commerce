@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* Small screen */
+.swiper-button-next,
+.swiper-button-prev {
+  transform: scale(0.4);
+}
+
+/* Medium screen */
+@media (min-width: 768px) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    transform: scale(0.6);
+  }
+}
+
+/* Large screen */
+@media (min-width: 1024px) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    transform: scale(0.8);
+  }
+}

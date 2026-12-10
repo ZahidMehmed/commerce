@@ -1,0 +1,69 @@
+import { Link } from "react-router-dom";
+
+function Login() {
+  return (
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
+      <div className="bg-white w-full max-w-md p-6 sm:p-8">
+        <h1 className="text-2xl font-semibold text-gray-700 mb-6">Login</h1>
+
+        {/* Phone or Email */}
+        <label className="text-sm text-gray-600">Phone Number</label>
+
+        <input
+          type="text"
+          placeholder="Please enter your Phone or Email"
+          className="w-full border border-gray-300 px-4 py-3 mt-2 mb-4 outline-none focus:border-orange-500"
+        />
+
+        {/* Password */}
+        <label className="text-sm text-gray-600">Password</label>
+
+        <input
+          type="password"
+          placeholder="Please enter your password"
+          className="w-full border border-gray-300 px-4 py-3 mt-2 outline-none focus:border-orange-500"
+        />
+
+        {/* Forgot Password */}
+        <div className="text-right mt-3">
+          <button className="text-sm text-blue-500">Forgot password?</button>
+        </div>
+
+        {/* Login Button */}
+        <button className="w-full bg-orange-500 text-white py-3 mt-5 hover:bg-orange-600 transition">
+          LOGIN
+        </button>
+
+        {/* Sign Up */}
+        <p className="text-center text-sm text-gray-500 mt-5">
+          Don't have an account?{" "}
+          <Link to="/signup" className="text-blue-500">
+            Sign up
+          </Link>
+        </p>
+
+        {/* OR */}
+        <div className="flex items-center gap-3 my-6">
+          <div className="flex-1 border-t border-gray-300"></div>
+
+          <span className="text-sm text-gray-400">Or, login with</span>
+
+          <div className="flex-1 border-t border-gray-300"></div>
+        </div>
+
+        {/* Social Login */}
+        <div className="flex gap-3">
+          <button className="flex-1 border border-gray-300 py-3 text-sm">
+            Google
+          </button>
+
+          <button className="flex-1 border border-gray-300 py-3 text-sm">
+            Facebook
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Login;
