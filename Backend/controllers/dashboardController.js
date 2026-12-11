@@ -1,4 +1,3 @@
-
 import Category from "../models/category.js";
 import Product from "../models/product.js";
 import Order from "../models/Order.js";

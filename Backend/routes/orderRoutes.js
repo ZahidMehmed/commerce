@@ -1,4 +1,3 @@
-
 import express from "express";
 import {
   createOrder,
@@ -9,7 +8,7 @@ import {
 const router = express.Router();
 
 router.post("/create", createOrder);
-
 router.get("/", getAllOrders);
 router.put("/:id/status", updateOrderStatus);
+
 export default router;

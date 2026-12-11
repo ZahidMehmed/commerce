@@ -4,8 +4,7 @@ import {
   createCategory,
   getCategories,
   updateCategory,
-  deleteCategory
-  
+  deleteCategory,
 } from "../controllers/categoryControllers.js";
 
 const router = express.Router();

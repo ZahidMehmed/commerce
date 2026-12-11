@@ -1,5 +1,5 @@
 import express from "express";
-import { createSignUp, createLogin } from "../controllers/signUpForm.js";
+import { createSignUp, createLogin } from "../controllers/signupForm.js";
 
 const router = express.Router();
 

@@ -7,7 +7,6 @@ import {
 } from "../controllers/productControllers.js";
 import upload from "../middleware/upload.js";
 
-
 const router = express.Router();
 
 router.post("/create", upload.single("image"), CreateProduct);
