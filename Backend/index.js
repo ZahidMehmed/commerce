@@ -2,7 +2,6 @@ import dotenv from "dotenv";
 dotenv.config();
 
 import express from "express";
-import cors from "cors";
 import session from "express-session";
 import MongoStore from "connect-mongo";
 import connectDB from "./db/dbConnoect.js";
@@ -14,36 +13,61 @@ import dashboardRoutes from "./routes/dashboardRoutes.js";
 import signUpRoutes from "./routes/SignUpRoutes.js";
 
 const app = express();
-const isProduction = process.env.NODE_ENV === "production";
+
+// Fix 1: Vercel environment ko sahi tareeqay se detect karna
+const isProduction =
+  process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL);
 const dbUrl = process.env.MONGO_URI || process.env.DATABASE_URL;
 
-// 1. CORS Setup (Bilkul aap ke purane project jaisa clean)
-app.use(
-  cors({
-    origin: ["http://localhost:5173", "https://commerce-psi-neon.vercel.app"],
-    credentials: true,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-  }),
-);
+// Fix 2: Bulletproof CORS & Preflight (OPTIONS) Setup
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://commerce-psi-neon.vercel.app",
+];
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && allowedOrigins.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
+  res.setHeader("Access-Control-Allow-Credentials", "true");
+  res.setHeader(
+    "Access-Control-Allow-Methods",
+    "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+  );
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization",
+  );
+
+  // Preflight request ko DB/Session se pehle hi 200 OK return karein
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
+  }
+  next();
+});
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use("/uploads", express.static("uploads"));
 
-// 2. Favicon aur Home Route (DB middleware se pehle taake 500 error na aaye)
+// 3. Favicon aur Health Check Route
 app.get(["/favicon.ico", "/favicon.png"], (req, res) => res.status(204).end());
 
 app.get("/", (req, res) => {
-  res.send("Ecommerce Backend is running successfully!");
+  res.status(200).json({
+    success: true,
+    message: "Ecommerce Backend is running successfully!",
+  });
 });
 
-// 3. Database Connection Middleware
+// 4. Database Connection Middleware
 app.use(async (req, res, next) => {
   try {
     await connectDB();
     next();
   } catch (error) {
+    console.error("Database Connection Error:", error.message);
     res.status(500).json({
       success: false,
       message: "Database connection failed",
@@ -52,7 +76,7 @@ app.use(async (req, res, next) => {
   }
 });
 
-// 4. Safe Session Configuration (Crash-proof)
+// 5. Crash-Proof Session Configuration
 if (isProduction) {
   app.set("trust proxy", 1);
 }
@@ -71,16 +95,20 @@ const sessionOptions = {
 };
 
 if (dbUrl) {
-  sessionOptions.store = MongoStore.create({
-    mongoUrl: dbUrl,
-    collectionName: "sessions",
-    ttl: 60 * 60,
-  });
+  try {
+    sessionOptions.store = MongoStore.create({
+      mongoUrl: dbUrl,
+      collectionName: "sessions",
+      ttl: 60 * 60,
+    });
+  } catch (error) {
+    console.error("MongoStore Init Error:", error.message);
+  }
 }
 
 app.use(session(sessionOptions));
 
-// 5. Cart Routes
+// 6. Cart Routes
 app.post("/add-to-cart", (req, res) => {
   const { product, quantity } = req.body;
   if (!product || !product._id) {
@@ -119,14 +147,23 @@ app.get("/get-cart", (req, res) => {
   res.json(req.session.cart || []);
 });
 
-// 6. API Routes
+// 7. API Routes
 app.use("/categories", categoryRoutes);
 app.use("/products", productRoutes);
 app.use("/orders", orderRoutes);
 app.use("/dashboard", dashboardRoutes);
 app.use("/signUp", signUpRoutes);
 
-// 7. Local Server Start
+// 8. Global Error Handler (Taake kisi route crash par bhi CORS headers na tootein)
+app.use((err, req, res, next) => {
+  console.error("Unhandled Route Error:", err.stack);
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message || "Internal Server Error",
+  });
+});
+
+// 9. Sirf Local Machine par server listen kare (Vercel par nahi)
 if (!isProduction) {
   const PORT = process.env.PORT || 5000;
   connectDB()
