@@ -67,18 +67,25 @@ export const CreateProduct = async (req, res) => {
 
 export const GetProducts = async (req, res) => {
   try {
-    const products = await Product.find();
+    const products = await Product.find().sort({ createdAt: -1 });
 
-    res.status(200).json({
+    return res.status(200).json({
+      success: true,
       message: "Products fetched successfully",
-      products: products,
+      totalProducts: products.length,
+      products,
     });
   } catch (error) {
-    res.status(500).json({
-      message: error.message,
+    console.error("Get Products Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Error fetching products",
+      error: error.message,
     });
   }
 };
+
 export const deleteProduct = async (req, res) => {
   try {
     // Step 1: Find product from MongoDB (without deleting)
