@@ -1,5 +1,3 @@
-
-
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
@@ -12,7 +10,7 @@ function Cart() {
 
   useEffect(() => {
     axios
-      .get("https://ecommerce-website-87e8.vercel.app/get-cart", {
+      .get("/get-cart", {
         withCredentials: true,
       })
       .then((response) => {
@@ -26,11 +24,13 @@ function Cart() {
 
   const removeFromCart = (productId) => {
     axios
-      .delete(`https://ecommerce-website-87e8.vercel.app/remove-from-cart/${productId}`, {
-        withCredentials: true,
-      })
+      .delete(
+        `https://mycommerce-backend.vercel.app/remove-from-cart/${productId}`,
+        {
+          withCredentials: true,
+        },
+      )
       .then((response) => {
-        
         setCartItems(response.data.cart);
         console.log(response.data);
       })
@@ -99,7 +99,7 @@ function Cart() {
 
                       {/* Product Image */}
                       <img
-                        src={`https://ecommerce-website-87e8.vercel.app/uploads/${item.product.image}`}
+                        src={`https://mycommerce-backend.vercel.app/uploads/${item.product.image}`}
                         alt={item.product.name}
                         className="w-24 h-24 sm:w-28 sm:h-28 object-cover"
                       />

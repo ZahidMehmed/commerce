@@ -1,5 +1,3 @@
-
-
 import { useState, useEffect } from "react";
 import axios from "axios";
 import CategoryModal from "./CategoryModal";
@@ -15,7 +13,7 @@ function AdminCategories() {
   const getCategories = async () => {
     try {
       const response = await axios.get(
-        "https://ecommerce-website-87e8.vercel.app/categories/"
+        "https://mycommerce-backend.vercel.app/categories/",
       );
 
       setCategories(response.data.Categories);
@@ -34,7 +32,7 @@ function AdminCategories() {
   const handleDelete = async (id) => {
     try {
       const response = await axios.delete(
-        `https://ecommerce-website-87e8.vercel.app/categories/${id}`
+        `https://mycommerce-backend.vercel.app/categories/${id}`,
       );
 
       console.log(response.data);
@@ -51,7 +49,6 @@ function AdminCategories() {
 
   return (
     <div className="w-full min-w-0">
-
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-8">
         <div>
@@ -88,7 +85,6 @@ function AdminCategories() {
       {showForm && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-3 sm:p-4">
           <div className="bg-white w-full max-w-lg rounded-xl p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
-
             <div className="flex justify-between items-center mb-5">
               <h2 className="text-xl sm:text-2xl font-bold">
                 {editCategory ? "Edit Category" : "Add Category"}
@@ -121,7 +117,6 @@ function AdminCategories() {
       {viewCategory && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-3 sm:p-4">
           <div className="bg-white w-full max-w-lg rounded-xl p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
-
             <div className="flex justify-between items-center mb-5">
               <h2 className="text-xl sm:text-2xl font-bold">
                 Category Details
@@ -157,13 +152,11 @@ function AdminCategories() {
 
       {/* Categories List */}
       <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-
         {categories.map((category) => (
           <div
             key={category._id}
             className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 sm:p-5 border-b"
           >
-
             <div className="min-w-0">
               <h3 className="font-semibold text-slate-800 wrap-break-word">
                 {category.name}
@@ -196,16 +189,12 @@ function AdminCategories() {
                 <FaTrash size={17} />
               </button>
             </div>
-
           </div>
         ))}
 
         {categories.length === 0 && (
-          <p className="text-center text-slate-500 p-8">
-            No categories found.
-          </p>
+          <p className="text-center text-slate-500 p-8">No categories found.</p>
         )}
-
       </div>
     </div>
   );

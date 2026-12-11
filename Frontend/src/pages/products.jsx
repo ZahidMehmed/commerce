@@ -141,7 +141,7 @@ function Products() {
                         )}
 
                         <img
-                          src={`https://ecommerce-website-87e8.vercel.app/uploads/${product.image}`}
+                          src={`https://mycommerce-backend.vercel.app/uploads/${product.image}`}
                           alt={product.name}
                           className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-105"
                         />

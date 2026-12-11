@@ -447,7 +447,7 @@ function ProductsForm() {
                 <img
                   src={
                     item.image
-                      ? `https://ecommerce-website-87e8.vercel.app/uploads/${item.image}`
+                      ? `https://mycommerce-backend.vercel.app/uploads/${item.image}`
                       : "/placeholder.png"
                   }
                   alt={item.name || "Product"}

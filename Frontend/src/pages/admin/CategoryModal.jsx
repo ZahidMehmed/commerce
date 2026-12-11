@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -25,13 +24,13 @@ function CategoryModal({ onClose, getCategories, editCategory }) {
 
     if (editCategory) {
       request = axios.put(
-        `https://ecommerce-website-87e8.vercel.app/categories/${editCategory._id}`,
-        categoryData
+        `https://mycommerce-backend.vercel.app/categories/${editCategory._id}`,
+        categoryData,
       );
     } else {
       request = axios.post(
-        "https://ecommerce-website-87e8.vercel.app/categories/create",
-        categoryData
+        "https://mycommerce-backend.vercel.app/categories/create",
+        categoryData,
       );
     }
 
@@ -48,11 +47,8 @@ function CategoryModal({ onClose, getCategories, editCategory }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-
       <div>
-        <label className="block font-medium mb-2">
-          Category Name
-        </label>
+        <label className="block font-medium mb-2">Category Name</label>
 
         <input
           type="text"
@@ -65,9 +61,7 @@ function CategoryModal({ onClose, getCategories, editCategory }) {
       </div>
 
       <div>
-        <label className="block font-medium mb-2">
-          Description
-        </label>
+        <label className="block font-medium mb-2">Description</label>
 
         <textarea
           value={description}
@@ -85,7 +79,6 @@ function CategoryModal({ onClose, getCategories, editCategory }) {
       >
         {editCategory ? "Update Category" : "Add Category"}
       </button>
-
     </form>
   );
 }

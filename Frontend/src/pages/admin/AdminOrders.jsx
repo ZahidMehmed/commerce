@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { FaEye } from "react-icons/fa";
@@ -11,7 +10,7 @@ function AdminOrders() {
   const getOrders = async () => {
     try {
       const response = await axios.get(
-        "https://ecommerce-website-87e8.vercel.app/orders/"
+        "https://mycommerce-backend.vercel.app/orders/",
       );
 
       setOrders(response.data.orders);
@@ -19,24 +18,23 @@ function AdminOrders() {
       console.log("Error:", error);
     }
   };
-// Update Order Status
-const updateStatus = async (id, status) => {
-  try {
-    const response = await axios.put(
-      `https://ecommerce-website-87e8.vercel.app/orders/${id}/status`,
-      { status }
-    );
+  // Update Order Status
+  const updateStatus = async (id, status) => {
+    try {
+      const response = await axios.put(
+        `https://mycommerce-backend.vercel.app/orders/${id}/status`,
+        { status },
+      );
 
-    setOrders((prevOrders) =>
-      prevOrders.map((order) =>
-        order._id === id ? response.data.order : order
-      )
-    );
-
-  } catch (error) {
-    console.log("Status Update Error:", error);
-  }
-};
+      setOrders((prevOrders) =>
+        prevOrders.map((order) =>
+          order._id === id ? response.data.order : order,
+        ),
+      );
+    } catch (error) {
+      console.log("Status Update Error:", error);
+    }
+  };
   // Fetch Orders on Page Load
   useEffect(() => {
     getOrders();
@@ -44,7 +42,6 @@ const updateStatus = async (id, status) => {
 
   return (
     <div className="w-full min-w-0">
-
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-2xl md:text-3xl font-bold text-slate-800">
@@ -60,37 +57,27 @@ const updateStatus = async (id, status) => {
       <div className="bg-white rounded-xl p-4 sm:p-5 shadow-sm mb-6">
         <p className="text-slate-500">Total Orders</p>
 
-        <h2 className="text-2xl sm:text-3xl font-bold mt-2">
-          {orders.length}
-        </h2>
+        <h2 className="text-2xl sm:text-3xl font-bold mt-2">{orders.length}</h2>
       </div>
 
       {/* Orders List */}
       <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-
         {orders.map((order) => (
           <div
             key={order._id}
             className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 border-b"
           >
-
             {/* Customer Details */}
             <div className="min-w-0">
               <h3 className="font-semibold text-slate-800 wrap-break-word">
                 {order.name}
               </h3>
 
-              <p className="text-sm text-slate-500 break-all">
-                {order.email}
-              </p>
+              <p className="text-sm text-slate-500 break-all">{order.email}</p>
 
-              <p className="text-sm text-slate-500 mt-1">
-                {order.phone}
-              </p>
+              <p className="text-sm text-slate-500 mt-1">{order.phone}</p>
 
-              <p className="text-xs text-slate-400">
-                {order.city}
-              </p>
+              <p className="text-xs text-slate-400">{order.city}</p>
             </div>
 
             {/* Order Amount and Date */}
@@ -104,32 +91,24 @@ const updateStatus = async (id, status) => {
               </p>
             </div>
 
+            {/* Order Status */}
+            <div className="min-w-32">
+              <label className="text-sm text-slate-500 block mb-1">
+                Status
+              </label>
 
-
-{/* Order Status */}
-<div className="min-w-32">
-  <label className="text-sm text-slate-500 block mb-1">
-    Status
-  </label>
-
-  <select
-    value={order.status || "pending"}
-    onChange={(e) =>
-      updateStatus(order._id, e.target.value)
-    }
-    className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-blue-500 cursor-pointer"
-  >
-    <option value="pending">Pending</option>
-    <option value="processing">Processing</option>
-    <option value="shipped">Shipped</option>
-    <option value="delivered">Delivered</option>
-    <option value="cancelled">Cancelled</option>
-  </select>
-</div>
-
-
-
-
+              <select
+                value={order.status || "pending"}
+                onChange={(e) => updateStatus(order._id, e.target.value)}
+                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-700 bg-white focus:outline-none focus:border-blue-500 cursor-pointer"
+              >
+                <option value="pending">Pending</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
 
             {/* View Button */}
             <button
@@ -139,23 +118,18 @@ const updateStatus = async (id, status) => {
             >
               <FaEye size={19} />
             </button>
-
           </div>
         ))}
 
         {orders.length === 0 && (
-          <p className="text-center text-slate-500 p-8">
-            No orders found.
-          </p>
+          <p className="text-center text-slate-500 p-8">No orders found.</p>
         )}
       </div>
 
       {/* View Order Details Modal */}
       {viewOrder && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-3 sm:p-4">
-
           <div className="bg-white w-full max-w-2xl rounded-xl p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
-
             {/* Modal Header */}
             <div className="flex justify-between items-center gap-3 mb-6">
               <div>
@@ -178,9 +152,7 @@ const updateStatus = async (id, status) => {
 
             {/* Order Information */}
             <div className="bg-slate-50 rounded-xl p-3 sm:p-4 mb-6">
-              <h3 className="font-bold text-lg mb-3">
-                Order Information
-              </h3>
+              <h3 className="font-bold text-lg mb-3">Order Information</h3>
 
               <p className="text-sm mb-2 break-all">
                 <strong>Order ID:</strong> {viewOrder._id}
@@ -194,9 +166,7 @@ const updateStatus = async (id, status) => {
 
             {/* Customer Information */}
             <div className="border rounded-xl p-3 sm:p-4 mb-6">
-              <h3 className="font-bold text-lg mb-3">
-                Customer Information
-              </h3>
+              <h3 className="font-bold text-lg mb-3">Customer Information</h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                 <p className="wrap-break-word">
@@ -223,16 +193,13 @@ const updateStatus = async (id, status) => {
 
             {/* Purchased Products */}
             <div className="mb-6">
-              <h3 className="font-bold text-lg mb-4">
-                Ordered Products
-              </h3>
+              <h3 className="font-bold text-lg mb-4">Ordered Products</h3>
 
               {viewOrder.cartItems.map((item, index) => (
                 <div
                   key={index}
                   className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 border-b py-4"
                 >
-
                   {/* Product Image */}
                   <img
                     src={`https://ecommerce-website-87e8.vercel.app/uploads/${item.product.image}`}
@@ -259,25 +226,22 @@ const updateStatus = async (id, status) => {
                   <div className="font-semibold text-slate-800 text-right w-full sm:w-auto">
                     Rs. {item.product.price * item.quantity}
                   </div>
-
                 </div>
               ))}
             </div>
 
             {/* Payment Summary */}
             <div className="bg-slate-50 rounded-xl p-3 sm:p-4">
-              <h3 className="font-bold text-lg mb-4">
-                Payment Summary
-              </h3>
+              <h3 className="font-bold text-lg mb-4">Payment Summary</h3>
 
               <div className="flex justify-between gap-3 mb-3 text-sm">
                 <span>Subtotal</span>
 
                 <span>
-                  Rs. {viewOrder.cartItems.reduce(
-                    (total, item) =>
-                      total + item.product.price * item.quantity,
-                    0
+                  Rs.{" "}
+                  {viewOrder.cartItems.reduce(
+                    (total, item) => total + item.product.price * item.quantity,
+                    0,
                   )}
                 </span>
               </div>
@@ -309,11 +273,9 @@ const updateStatus = async (id, status) => {
             >
               Close
             </button>
-
           </div>
         </div>
       )}
-
     </div>
   );
 }

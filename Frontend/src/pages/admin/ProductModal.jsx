@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -19,7 +18,7 @@ function ProductModal({ onClose, getProducts, editProduct }) {
 
   useEffect(() => {
     axios
-      .get("https://ecommerce-website-87e8.vercel.app/categories/")
+      .get("https://mycommerce-backend.vercel.app/categories/")
       .then((response) => {
         setCategories(response.data.Categories);
       })
@@ -29,20 +28,19 @@ function ProductModal({ onClose, getProducts, editProduct }) {
   }, []);
 
   useEffect(() => {
-  if (editProduct) {
-    setName(editProduct.name);
-    setPrice(editProduct.price);
-    setOldPrice(editProduct.oldPrice);
-    setDiscount(editProduct.discount);
-    setCategory(editProduct.category);
-    setSubCategory(editProduct.subCategory);
-    setBrand(editProduct.brand);
-    setColor(editProduct.color);
-    setReview(editProduct.review);
-    setIsFlashSale(editProduct.isFlashSale);
-  }
-}, [editProduct]);
-
+    if (editProduct) {
+      setName(editProduct.name);
+      setPrice(editProduct.price);
+      setOldPrice(editProduct.oldPrice);
+      setDiscount(editProduct.discount);
+      setCategory(editProduct.category);
+      setSubCategory(editProduct.subCategory);
+      setBrand(editProduct.brand);
+      setColor(editProduct.color);
+      setReview(editProduct.review);
+      setIsFlashSale(editProduct.isFlashSale);
+    }
+  }, [editProduct]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -54,8 +52,8 @@ function ProductModal({ onClose, getProducts, editProduct }) {
     productData.append("oldPrice", oldPrice);
     productData.append("discount", discount);
     if (image) {
-  productData.append("image", image);
-}
+      productData.append("image", image);
+    }
     productData.append("category", category);
     productData.append("subCategory", subCategory);
     productData.append("brand", brand);
@@ -65,33 +63,32 @@ function ProductModal({ onClose, getProducts, editProduct }) {
 
     let request;
 
-if (editProduct) {
-  request = axios.put(
-    `https://ecommerce-website-87e8.vercel.app/products/update/${editProduct._id}`,
-    productData
-  );
-} else {
-  request = axios.post(
-    "https://ecommerce-website-87e8.vercel.app/products/create",
-    productData
-  );
-}
+    if (editProduct) {
+      request = axios.put(
+        `https://mycommerce-backend.vercel.app/products/update/${editProduct._id}`,
+        productData,
+      );
+    } else {
+      request = axios.post(
+        "https://mycommerce-backend.vercel.app/products/create",
+        productData,
+      );
+    }
 
-request
-  .then((response) => {
-    console.log(response.data);
+    request
+      .then((response) => {
+        console.log(response.data);
 
-    getProducts();
-    onClose();
-  })
-  .catch((error) => {
-    console.log("Error:", error);
-  });
+        getProducts();
+        onClose();
+      })
+      .catch((error) => {
+        console.log("Error:", error);
+      });
   };
 
   return (
     <form onSubmit={handleSubmit} className="max-h-[70vh] overflow-y-auto">
-
       <div className="mb-5">
         <label className="block font-semibold mb-2">Product Name</label>
         <input
@@ -213,7 +210,6 @@ request
       >
         {editProduct ? "Update Product" : "Add Product"}
       </button>
-
     </form>
   );
 }

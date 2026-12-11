@@ -1,7 +1,3 @@
-
-
-
-
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
@@ -11,7 +7,7 @@ function FlashSale() {
 
   useEffect(() => {
     axios
-      .get("https://ecommerce-website-87e8.vercel.app/products/get")
+      .get("https://mycommerce-backend.vercel.app/products/get")
       .then((response) => {
         setProducts(response.data.products);
       })
@@ -79,13 +75,9 @@ function FlashSale() {
                     </p>
 
                     <div className="flex gap-1 text-xs sm:text-sm text-gray-400 mt-1">
-                      <span className="line-through">
-                        {product.oldPrice}
-                      </span>
+                      <span className="line-through">{product.oldPrice}</span>
 
-                      <span className="text-black">
-                        {product.discount}%
-                      </span>
+                      <span className="text-black">{product.discount}%</span>
                     </div>
                   </div>
                 </Link>

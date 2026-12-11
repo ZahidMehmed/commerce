@@ -1,13 +1,8 @@
-
 import { useState, useEffect } from "react";
 import axios from "axios";
 import ProductModal from "./ProductModal";
 import ProductViewModal from "./ProductViewModal";
-import {
-  FaEye,
-  FaEdit,
-  FaTrash,
-} from "react-icons/fa";
+import { FaEye, FaEdit, FaTrash } from "react-icons/fa";
 
 function AdminProducts() {
   const [products, setProducts] = useState([]);
@@ -18,7 +13,7 @@ function AdminProducts() {
   const getProducts = async () => {
     try {
       const response = await axios.get(
-        "https://ecommerce-website-87e8.vercel.app/products/get"
+        "https://mycommerce-backend.vercel.app/products/get",
       );
 
       setProducts(response.data.products);
@@ -36,7 +31,7 @@ function AdminProducts() {
 
   const handleDelete = (id) => {
     axios
-      .delete(`https://ecommerce-website-87e8.vercel.app/products/delete/${id}`)
+      .delete(`https://mycommerce-backend.vercel.app/products/delete/${id}`)
       .then((response) => {
         console.log(response.data);
         getProducts();
@@ -53,10 +48,8 @@ function AdminProducts() {
 
   return (
     <div className="w-full min-w-0">
-
       {/* Heading and Add Button */}
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-8">
-
         <div>
           <h1 className="text-2xl md:text-3xl font-bold text-slate-800">
             Products
@@ -76,17 +69,13 @@ function AdminProducts() {
         >
           + Add Product
         </button>
-
       </div>
 
       {/* Product Modal */}
       {showForm && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-3 sm:p-4">
-
           <div className="bg-white w-full max-w-2xl rounded-xl p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
-
             <div className="flex justify-between items-center mb-5">
-
               <h2 className="text-xl sm:text-2xl font-bold">
                 {editProduct ? "Edit Product" : "Add Product"}
               </h2>
@@ -97,7 +86,6 @@ function AdminProducts() {
               >
                 &times;
               </button>
-
             </div>
 
             <ProductModal
@@ -108,9 +96,7 @@ function AdminProducts() {
               getProducts={getProducts}
               editProduct={editProduct}
             />
-
           </div>
-
         </div>
       )}
 
@@ -123,16 +109,13 @@ function AdminProducts() {
 
       {/* Product List */}
       <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-
         {products.map((product) => (
           <div
             key={product._id}
             className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 sm:p-5 border-b"
           >
-
             {/* Product Image and Details */}
             <div className="flex items-center gap-3 sm:gap-5 min-w-0">
-
               <img
                 src={`https://ecommerce-website-87e8.vercel.app/uploads/${product.image}`}
                 alt={product.name}
@@ -144,33 +127,21 @@ function AdminProducts() {
                   {product.name}
                 </h3>
 
-                <p className="text-sm text-slate-500">
-                  {product.category}
-                </p>
+                <p className="text-sm text-slate-500">{product.category}</p>
 
-                <p className="text-xs text-slate-400">
-                  {product.subCategory}
-                </p>
+                <p className="text-xs text-slate-400">{product.subCategory}</p>
               </div>
-
             </div>
 
             {/* Price and Discount */}
             <div className="flex items-center justify-between sm:block sm:ml-auto sm:mr-6">
+              <p className="font-semibold">Rs. {product.price}</p>
 
-              <p className="font-semibold">
-                Rs. {product.price}
-              </p>
-
-              <p className="text-sm text-green-600">
-                {product.discount}% OFF
-              </p>
-
+              <p className="text-sm text-green-600">{product.discount}% OFF</p>
             </div>
 
             {/* Action Buttons */}
             <div className="flex items-center gap-5">
-
               <button
                 onClick={() => setViewProduct(product)}
                 className="text-blue-600 hover:text-blue-800"
@@ -191,14 +162,10 @@ function AdminProducts() {
               >
                 <FaTrash size={17} />
               </button>
-
             </div>
-
           </div>
         ))}
-
       </div>
-
     </div>
   );
 }
