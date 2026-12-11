@@ -14,7 +14,7 @@ function Category() {
     e.preventDefault();
 
     axios
-      .post("https://ecommerce-website-87e8.vercel.app/categories/create", {
+      .post("https://mycommerce-backend.vercel.app/categories/create", {
         name: name,
         description: description,
       })
@@ -33,7 +33,9 @@ function Category() {
 
   const getCategories = async () => {
     try {
-      const response = await axios.get("https://ecommerce-website-87e8.vercel.app/categories/");
+      const response = await axios.get(
+        "https://mycommerce-backend.vercel.app/categories/",
+      );
 
       console.log(response.data);
 
@@ -46,7 +48,7 @@ function Category() {
   const deleteCategory = async (id) => {
     try {
       const response = await axios.delete(
-        `https://ecommerce-website-87e8.vercel.app/categories/${id}`,
+        `https://mycommerce-backend.vercel.app/categories/${id}`,
       );
 
       console.log(response.data);
@@ -68,7 +70,7 @@ function Category() {
 
     try {
       const response = await axios.put(
-        `https://ecommerce-website-87e8.vercel.app/categories/${editId}`,
+        `https://mycommerce-backend.vercel.app/categories/${editId}`,
         {
           name: name,
           description: description,

@@ -1,48 +1,68 @@
 import Product from "../models/product.js";
 import fs from "fs";
 import path from "path";
-export const CreateProduct = (req, res) => {
-  const {
-    name,
-    price,
-    oldPrice,
-    discount,
-    category,
-    subCategory,
-    brand,
-    color,
-    review,
-    isFlashSale,
-  } = req.body;
 
-  const newProduct = new Product({
-    name,
-    price,
-    oldPrice,
-    discount,
-    image: req.file.filename,
-    category,
-    subCategory,
-    brand,
-    color,
-    review,
-    isFlashSale,
-  });
+export const CreateProduct = async (req, res) => {
+  try {
+    const {
+      name,
+      price,
+      oldPrice,
+      discount,
+      category,
+      subCategory,
+      brand,
+      color,
+      review,
+      isFlashSale,
+    } = req.body;
 
-  newProduct
-    .save()
-    .then(() => {
-      res.status(201).json({
-        message: "Product created successfully",
-        image: req.file.filename,
+    // Check required fields
+    if (!name || !price || !category) {
+      return res.status(400).json({
+        success: false,
+        message: "Name, price and category are required.",
       });
-    })
-    .catch((error) => {
-      res.status(500).json({
-        message: "Error creating product",
-        error: error.message,
+    }
+
+    // Check uploaded image
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "Product image is required.",
       });
+    }
+
+    const newProduct = new Product({
+      name,
+      price,
+      oldPrice,
+      discount,
+      image: req.file.filename,
+      category,
+      subCategory,
+      brand,
+      color,
+      review,
+      isFlashSale: isFlashSale === "true",
     });
+
+    const savedProduct = await newProduct.save();
+
+    return res.status(201).json({
+      success: true,
+      message: "Product created successfully",
+      product: savedProduct,
+    });
+  } catch (error) {
+    console.error("Create Product Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Error creating product",
+      error: error.message,
+    });
+  }
 };
 
 export const GetProducts = async (req, res) => {

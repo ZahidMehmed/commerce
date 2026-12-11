@@ -20,7 +20,7 @@ const dbUrl = process.env.MONGO_URI || process.env.DATABASE_URL;
 // 1. CORS Setup (Bilkul aap ke purane project jaisa clean)
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://localhost:3000"],
+    origin: ["http://localhost:5173", "https://commerce-psi-neon.vercel.app"],
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
