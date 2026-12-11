@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -23,7 +22,7 @@ function Checkout() {
   // Get cart data from session
   useEffect(() => {
     axios
-      .get("https://ecommerce-website-87e8.vercel.app/get-cart", {
+      .get("https://mycommerce-backend.vercel.app/get-cart", {
         withCredentials: true,
       })
       .then((res) => {
@@ -49,7 +48,7 @@ function Checkout() {
   // Place order
   const handlePlaceOrder = () => {
     axios
-      .post("https://ecommerce-website-87e8.vercel.app/orders/create", address, {
+      .post("https://mycommerce-backend.vercel.app/orders/create", address, {
         withCredentials: true,
       })
       .then((res) => {
@@ -67,19 +66,15 @@ function Checkout() {
 
       <section className="bg-gray-100 min-h-screen py-6">
         <div className="max-w-7xl mx-auto px-3 sm:px-6">
-
           <h1 className="text-2xl font-semibold text-gray-700 mb-5">
             Checkout
           </h1>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-
             {/* LEFT SIDE */}
             <div className="lg:col-span-2 space-y-4">
-
               {/* Delivery Address */}
               <div className="bg-white p-5">
-
                 <div className="flex justify-between items-center mb-5">
                   <h2 className="text-lg font-semibold text-gray-700">
                     Delivery Address
@@ -96,7 +91,6 @@ function Checkout() {
                 </div>
 
                 {isAddressSaved ? (
-
                   <div className="border border-gray-200 p-4">
                     <h3 className="font-semibold text-gray-800">
                       {address.name}
@@ -118,12 +112,9 @@ function Checkout() {
                       Address: {address.address}
                     </p>
                   </div>
-
                 ) : (
-
                   <>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
                       {/* Full Name */}
                       <div>
                         <label className="block text-sm text-gray-600 mb-2">
@@ -223,7 +214,6 @@ function Checkout() {
                           className="w-full border border-gray-300 px-3 py-3 outline-none focus:border-orange-500 resize-none"
                         ></textarea>
                       </div>
-
                     </div>
 
                     <button
@@ -233,13 +223,11 @@ function Checkout() {
                       SUBMIT
                     </button>
                   </>
-
                 )}
               </div>
 
               {/* Products */}
               <div className="bg-white p-5 max-h-72 overflow-y-auto">
-
                 <h2 className="text-lg font-semibold text-gray-700 mb-5">
                   Products
                 </h2>
@@ -270,16 +258,11 @@ function Checkout() {
                     </p>
                   </div>
                 ))}
-
               </div>
-
-             
-              
             </div>
 
             {/* RIGHT SIDE */}
             <div className="bg-white p-5 h-fit">
-
               <h2 className="text-lg font-semibold text-gray-700 mb-5">
                 Order Summary
               </h2>
@@ -295,9 +278,7 @@ function Checkout() {
               </div>
 
               <div className="border-t border-gray-200 pt-4 flex justify-between">
-                <span className="font-semibold text-gray-700">
-                  Total
-                </span>
+                <span className="font-semibold text-gray-700">Total</span>
 
                 <span className="text-xl text-orange-500 font-semibold">
                   Rs. {subtotal}
@@ -314,17 +295,13 @@ function Checkout() {
               {/* Success Modal */}
               {orderPlaced && (
                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-
                   <div className="bg-white p-8 rounded-lg text-center w-full max-w-md">
-
                     <h2 className="text-2xl font-bold text-green-600 mb-3">
                       Order Placed Successfully!
                     </h2>
 
                     <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center">
-                      <span className="text-3xl text-green-600">
-                        ✓
-                      </span>
+                      <span className="text-3xl text-green-600">✓</span>
                     </div>
 
                     <p className="text-gray-600">
@@ -341,11 +318,9 @@ function Checkout() {
                     >
                       CONTINUE SHOPPING
                     </button>
-
                   </div>
                 </div>
               )}
-
             </div>
           </div>
         </div>

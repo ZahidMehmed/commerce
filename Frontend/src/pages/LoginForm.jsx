@@ -1,9 +1,3 @@
-
-
-
-
-
-
 import axios from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router";
@@ -17,7 +11,7 @@ function LoginForm() {
     e.preventDefault();
 
     axios
-      .post("https://ecommerce-website-87e8.vercel.app/signUp/login", {
+      .post("https://mycommerce-backend.vercel.app/signUp/login", {
         email: email,
         password: password,
       })
@@ -36,19 +30,14 @@ function LoginForm() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-100 px-4 py-10">
-
       <div className="bg-white w-full max-w-md p-6 sm:p-8 rounded-2xl shadow-lg">
-
         <h2 className="text-3xl font-bold text-center text-slate-800 mb-2">
           Welcome Back
         </h2>
 
-        <p className="text-center text-slate-500 mb-8">
-          Login to your account
-        </p>
+        <p className="text-center text-slate-500 mb-8">Login to your account</p>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-
           <div>
             <label className="block text-sm font-semibold text-slate-700 mb-2">
               Email
@@ -87,9 +76,7 @@ function LoginForm() {
           >
             Login
           </button>
-
         </form>
-
       </div>
     </div>
   );

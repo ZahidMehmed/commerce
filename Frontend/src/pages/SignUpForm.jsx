@@ -1,4 +1,3 @@
-
 import axios from "axios";
 import { useState } from "react";
 
@@ -11,7 +10,7 @@ function SignUpForm() {
     e.preventDefault();
 
     axios
-      .post("https://ecommerce-website-87e8.vercel.app/signUp/create", {
+      .post("https://mycommerce-backend.vercel.app/signUp/create", {
         name: name,
         email: email,
         password: password,
@@ -30,9 +29,7 @@ function SignUpForm() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-100 px-4 py-10">
-
       <div className="bg-white w-full max-w-md p-6 sm:p-8 rounded-2xl shadow-lg">
-
         <h2 className="text-3xl font-bold text-center text-slate-800 mb-2">
           Create Account
         </h2>
@@ -42,7 +39,6 @@ function SignUpForm() {
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-
           <div>
             <label className="block text-sm font-semibold text-slate-700 mb-2">
               Name
@@ -97,9 +93,7 @@ function SignUpForm() {
           >
             Sign Up
           </button>
-
         </form>
-
       </div>
     </div>
   );

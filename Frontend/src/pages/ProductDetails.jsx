@@ -1,5 +1,4 @@
-
-import { useCart } from "../context/CartContext";
+// import { useCart } from "../context/CartContext";
 import { useParams, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import {
@@ -14,7 +13,7 @@ import Navbar from "../components/Navbar";
 import axios from "axios";
 
 function ProductDetail() {
-  const { addToCart } = useCart();
+  // const { addToCart } = useCart();
   const { id } = useParams();
 
   const [quantity, setQuantity] = useState(1);
@@ -22,10 +21,10 @@ function ProductDetail() {
 
   useEffect(() => {
     axios
-      .get("https://ecommerce-website-87e8.vercel.app/products/get")
+      .get("https://mycommerce-backend.vercel.app/products/get")
       .then((response) => {
         const foundProduct = response.data.products.find(
-          (item) => item._id === id
+          (item) => item._id === id,
         );
 
         setProduct(foundProduct || null);
@@ -35,40 +34,26 @@ function ProductDetail() {
       });
   }, [id]);
 
-
-
-
-
-
-const handleAddToCart = () => {
-  axios
-    .post(
-      "https://ecommerce-website-87e8.vercel.app/add-to-cart",
-      {
-        product: product,
-        quantity: quantity
-      },
-      {
-        withCredentials: true
-      }
-    )
-    .then((response) => {
-      console.log(response.data);
-      // alert("Product added to cart!");
-    })
-    .catch((error) => {
-      console.log("Cart Error:", error);
-    });
-};
-
-
-
-
-
-
-
-
-
+  const handleAddToCart = () => {
+    axios
+      .post(
+        "https://mycommerce-backend.vercel.app/add-to-cart",
+        {
+          product: product,
+          quantity: quantity,
+        },
+        {
+          withCredentials: true,
+        },
+      )
+      .then((response) => {
+        console.log(response.data);
+        // alert("Product added to cart!");
+      })
+      .catch((error) => {
+        console.log("Cart Error:", error);
+      });
+  };
 
   if (!product) {
     return (
@@ -107,7 +92,7 @@ const handleAddToCart = () => {
               <div className="flex justify-center">
                 <div className="w-full max-w-lg aspect-square overflow-hidden bg-gray-50 group">
                   <img
-                    src={`https://ecommerce-website-87e8.vercel.app/uploads/${product.image}`}
+                    src={`https://mycommerce-backend.vercel.app/uploads/${product.image}`}
                     alt={product.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -166,30 +151,22 @@ const handleAddToCart = () => {
                 <div className="mt-6 space-y-3 text-sm sm:text-base">
                   <div className="flex">
                     <span className="w-32 text-gray-500">Category:</span>
-                    <span className="text-gray-800">
-                      {product.category}
-                    </span>
+                    <span className="text-gray-800">{product.category}</span>
                   </div>
 
                   <div className="flex">
                     <span className="w-32 text-gray-500">Sub Category:</span>
-                    <span className="text-gray-800">
-                      {product.subCategory}
-                    </span>
+                    <span className="text-gray-800">{product.subCategory}</span>
                   </div>
 
                   <div className="flex">
                     <span className="w-32 text-gray-500">Brand:</span>
-                    <span className="text-gray-800">
-                      {product.brand}
-                    </span>
+                    <span className="text-gray-800">{product.brand}</span>
                   </div>
 
                   <div className="flex">
                     <span className="w-32 text-gray-500">Color:</span>
-                    <span className="text-gray-800">
-                      {product.color}
-                    </span>
+                    <span className="text-gray-800">{product.color}</span>
                   </div>
                 </div>
 
@@ -201,7 +178,7 @@ const handleAddToCart = () => {
                     <button
                       onClick={() =>
                         setQuantity((previous) =>
-                          previous > 1 ? previous - 1 : 1
+                          previous > 1 ? previous - 1 : 1,
                         )
                       }
                       className="px-4 py-2 text-lg hover:bg-gray-100"
@@ -214,9 +191,7 @@ const handleAddToCart = () => {
                     </span>
 
                     <button
-                      onClick={() =>
-                        setQuantity((previous) => previous + 1)
-                      }
+                      onClick={() => setQuantity((previous) => previous + 1)}
                       className="px-4 py-2 text-lg hover:bg-gray-100"
                     >
                       +
@@ -226,13 +201,13 @@ const handleAddToCart = () => {
 
                 {/* Buttons */}
                 <div className="flex flex-col sm:flex-row gap-3 mt-8">
-                 <button
-  className="flex-1 border border-orange-500 text-orange-500 py-3 flex items-center justify-center gap-2 hover:bg-orange-500 hover:text-white"
-  onClick={handleAddToCart}
->
-  <FaShoppingCart />
-  ADD TO CART
-</button>
+                  <button
+                    className="flex-1 border border-orange-500 text-orange-500 py-3 flex items-center justify-center gap-2 hover:bg-orange-500 hover:text-white"
+                    onClick={handleAddToCart}
+                  >
+                    <FaShoppingCart />
+                    ADD TO CART
+                  </button>
 
                   <button className="flex-1 bg-orange-500 text-white py-3 hover:bg-orange-600">
                     BUY NOW

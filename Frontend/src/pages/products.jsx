@@ -1,5 +1,3 @@
-
-
 import { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -9,9 +7,14 @@ import TopBar from "../components/TopBar";
 
 import { Link } from "react-router-dom";
 
-import {FaSearch,
+import {
+  FaSearch,
   FaThLarge,
-  FaChevronDown, FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa";
+  FaChevronDown,
+  FaStar,
+  FaStarHalfAlt,
+  FaRegStar,
+} from "react-icons/fa";
 
 function Products() {
   const [products, setProducts] = useState([]);
@@ -20,7 +23,7 @@ function Products() {
   const [search, setSearch] = useState("");
   useEffect(() => {
     axios
-      .get("https://ecommerce-website-87e8.vercel.app/products/get")
+      .get("https://mycommerce-backend.vercel.app/products/get")
       .then((response) => {
         setProducts(response.data.products);
       })
@@ -29,7 +32,7 @@ function Products() {
       });
 
     axios
-      .get("https://ecommerce-website-87e8.vercel.app/categories/")
+      .get("https://mycommerce-backend.vercel.app/categories/")
       .then((res) => {
         setCategories(res.data.Categories);
       })
@@ -39,12 +42,12 @@ function Products() {
   }, []);
 
   const filteredProducts = selectedCategory
-  ? products.filter((product) => product.category === selectedCategory)
-  : products;
+    ? products.filter((product) => product.category === selectedCategory)
+    : products;
 
-const searchedProducts = filteredProducts.filter((product) =>
-  product.name.toLowerCase().includes(search.toLowerCase())
-);
+  const searchedProducts = filteredProducts.filter((product) =>
+    product.name.toLowerCase().includes(search.toLowerCase()),
+  );
 
   return (
     <>
@@ -63,47 +66,43 @@ const searchedProducts = filteredProducts.filter((product) =>
             </p>
           </div>
 
-         
+          <div className="px-4 sm:px-6 pb-5">
+            <div className="flex flex-col sm:flex-row gap-3">
+              {/* Search Bar */}
+              <div className="relative flex-1">
+                <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg" />
 
-<div className="px-4 sm:px-6 pb-5">
-  <div className="flex flex-col sm:flex-row gap-3">
+                <input
+                  type="text"
+                  placeholder="Search products..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl outline-none text-sm text-gray-700 placeholder-gray-400 transition-all duration-200 focus:bg-white focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                />
+              </div>
 
-    {/* Search Bar */}
-    <div className="relative flex-1">
-      <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg" />
+              {/* Category Dropdown */}
+              <div className="relative w-full sm:w-64">
+                <FaThLarge className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
 
-      <input
-        type="text"
-        placeholder="Search products..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        className="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl outline-none text-sm text-gray-700 placeholder-gray-400 transition-all duration-200 focus:bg-white focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
-      />
-    </div>
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="w-full appearance-none pl-11 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl outline-none text-sm text-gray-700 cursor-pointer transition-all duration-200 focus:bg-white focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                >
+                  <option value="">All Categories</option>
 
-    {/* Category Dropdown */}
-    <div className="relative w-full sm:w-64">
-      <FaThLarge className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+                  {categories.map((category) => (
+                    <option key={category._id} value={category.name}>
+                      {category.name}
+                    </option>
+                  ))}
+                </select>
 
-      <select
-        value={selectedCategory}
-        onChange={(e) => setSelectedCategory(e.target.value)}
-        className="w-full appearance-none pl-11 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl outline-none text-sm text-gray-700 cursor-pointer transition-all duration-200 focus:bg-white focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
-      >
-        <option value="">All Categories</option>
-
-        {categories.map((category) => (
-          <option key={category._id} value={category.name}>
-            {category.name}
-          </option>
-        ))}
-      </select>
-
-      <FaChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none" />
-    </div>
-
-  </div>
-</div>
+                <FaChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none" />
+              </div>
+            </div>
+          </div>
 
           <div className="bg-white rounded-sm shadow-sm">
             {/* Section Heading */}
@@ -128,7 +127,6 @@ const searchedProducts = filteredProducts.filter((product) =>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
                   {searchedProducts.map((product) => (
-                  
                     <Link
                       key={product._id}
                       to={`/product/${product._id}`}
